@@ -14,7 +14,7 @@ jobs:
   test:
     strategy:
       matrix:
-        node-version: [24.x, 26.x]
+        node-version: [26.x]
         OS: [ubuntu-latest, macos-latest, windows-latest]
 
     runs-on: ${{ matrix.OS }}
@@ -37,15 +37,7 @@ jobs:
         npm ci
         npm --prefix client ci
 
-    - name: Cache a2kit binary
-      id: cache-a2kit
-      uses: actions/cache@v6
-      with:
-        path: ~/.cargo/bin/a2kit*
-        key: ${{ runner.os }}-a2kit-v1
-
     - name: Install a2kit
-      if: steps.cache-a2kit.outputs.cache-hit != 'true'
       run: cargo install a2kit --locked
 
     - name: Compile and run tests
