@@ -1,4 +1,5 @@
 import * as path from 'path';
+import * as fs from 'fs';
 
 import { runTests } from '@vscode/test-electron';
 
@@ -14,8 +15,18 @@ async function main() {
 
     const workspacePath = path.resolve(__dirname, '../../../sample/test/')
 
+    const launchArgs: string[] = [workspacePath];
+
+    // For test runners that choke on long paths
+    if (process.platform === 'darwin') {
+      const shortUserDataPath = '/tmp/vsc-ud';
+      fs.mkdirSync(shortUserDataPath, { recursive: true });
+      launchArgs.push('--user-data-dir');
+      launchArgs.push(shortUserDataPath);
+    }
+
     // Download VS Code, unzip it and run the integration test
-    await runTests({ extensionDevelopmentPath, extensionTestsPath, launchArgs: [workspacePath], version: "insiders" });
+    await runTests({ extensionDevelopmentPath, extensionTestsPath, launchArgs, version: "insiders" });
   } catch (err) {
     console.error(err);
     console.error('Failed to run tests');
