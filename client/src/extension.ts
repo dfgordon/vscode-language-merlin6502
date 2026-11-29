@@ -1,9 +1,8 @@
 import * as vscode from 'vscode';
-import * as tok from './semanticTokens';
-import * as lxbase from './langExtBase';
-import * as com from './commands';
-import * as dasm from './disassembly';
-import * as dimg from './diskImage';
+import * as lxbase from './langExtBase.js';
+import * as com from './commands.js';
+import * as dasm from './disassembly.js';
+import * as dimg from './diskImage.js';
 import * as vsclnt from 'vscode-languageclient/node';
 import * as path from 'path';
 import * as os from 'os';
@@ -68,7 +67,7 @@ export function activate(context: vscode.ExtensionContext)
 		if (fs.existsSync(cmd)) {
 			try {
 				fs.accessSync(cmd, fs.constants.X_OK);
-			} catch (err) {
+			} catch {
 				fs.chmodSync(cmd, fs.constants.S_IXUSR | fs.constants.S_IRUSR | fs.constants.S_IXGRP | fs.constants.S_IXOTH);
 			}
 			serverCommand = cmd;

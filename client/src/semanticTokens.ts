@@ -5,7 +5,7 @@
 
 import * as vscode from 'vscode';
 import * as vsclnt from 'vscode-languageclient';
-import { client } from './extension';
+import { client } from './extension.js';
 
 export class SemanticTokensProvider implements vscode.DocumentSemanticTokensProvider
 {

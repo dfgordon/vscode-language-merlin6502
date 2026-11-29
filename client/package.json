@@ -1,7 +1,7 @@
 {
 	"name": "vscode-language-merlin6502-client",
 	"description": "Language client for Merlin 6502",
-	"version": "3.6.0",
+	"version": "3.7.0",
 	"license": "GPL-3.0-only",
 	"publisher": "dfgordon",
 	"repository": {
@@ -9,25 +9,14 @@
 		"url": "https://github.com/dfgordon/vscode-language-merlin6502"
 	},
 	"engines": {
-		"vscode": "^1.85.0"
+		"vscode": "^1.120.0"
 	},
 	"dependencies": {
-		"vscode-languageclient": "^9.0.1",
-		"yaml": "^2.2.2"
+		"vscode-languageclient": "^11",
+		"yaml": "^2.9.1"
 	},
 	"devDependencies": {
-		"@types/mocha": "^10.0.1",
-		"@types/node": "^20.16.0",
-		"@types/vscode": "^1.85.0",
-		"@typescript-eslint/eslint-plugin": "^8.2.0",
-		"@typescript-eslint/parser": "^8.2.0",
-		"@vscode/test-electron": "^2.4.1",
-		"esbuild": "^0.23.1",
-		"eslint": "^9.9.0",
-		"glob": "^11.0.0",
-		"mocha": "^10.7.3",
-		"rimraf": "^6.0.1",
-		"run-script-os": "^1.1.6",
-		"typescript": "^5.5.4"
+		"@types/node": "^24",
+		"typescript": "^6.0.0"
 	}
 }

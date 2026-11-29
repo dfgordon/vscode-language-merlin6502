@@ -3,7 +3,7 @@
 	"displayName": "Merlin 6502",
 	"description": "Merlin assembly language for 6502 family of processors",
 	"icon": "language-merlin-icon.png",
-	"version": "3.6.0",
+	"version": "3.7.0",
 	"license": "GPL-3.0-only",
 	"publisher": "dfgordon",
 	"repository": {
@@ -11,7 +11,7 @@
 		"url": "https://github.com/dfgordon/vscode-language-merlin6502"
 	},
 	"engines": {
-		"vscode": "^1.85.0"
+		"vscode": "^1.120.0"
 	},
 	"categories": [
 		"Programming Languages"
@@ -283,23 +283,23 @@
 		"vscode:prepublish": "npm run esbuild-client -- --minify",
 		"esbuild-client": "npm run reset-client && esbuild ./client/src/extension.ts --bundle --outfile=client/out/extension.js --external:vscode --format=cjs --platform=node",
 		"build": "npm run esbuild-client -- --sourcemap",
-		"lint": "eslint . --ext .ts,.tsx",
+		"lint": "eslint .",
 		"test-compile": "npm run reset-client && tsc -p ./client/",
 		"test": "node ./client/out/test/runTest.js"
 	},
 	"devDependencies": {
+		"@eslint/js": "^10.0.1",
 		"@types/mocha": "^10.0.1",
-		"@types/node": "^20.16.0",
-		"@types/vscode": "^1.85.0",
-		"@typescript-eslint/eslint-plugin": "^8.2.0",
-		"@typescript-eslint/parser": "^8.2.0",
-		"@vscode/test-electron": "^2.4.1",
-		"esbuild": "^0.23.1",
-		"eslint": "^9.9.0",
-		"glob": "^11.0.0",
-		"mocha": "^10.7.3",
-		"rimraf": "^6.0.1",
+		"@types/node": "^24",
+		"@types/vscode": "^1.120.0",
+		"@vscode/test-electron": "^3.1.0",
+		"esbuild": "^0.28.2",
+		"eslint": "^10.16.0",
+		"glob": "^14.0.0",
+		"mocha": "^12.0.3",
+		"rimraf": "^6.1.4",
 		"run-script-os": "^1.1.6",
-		"typescript": "^5.5.4"
+		"typescript": "^6.0.0",
+		"typescript-eslint": "^8.74.0"
 	}
 }

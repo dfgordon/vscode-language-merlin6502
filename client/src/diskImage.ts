@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
-import * as lxbase from './langExtBase';
-import * as srcEncoding from './sourceEncoding';
-import * as dasm from './disassembly';
+import * as lxbase from './langExtBase.js';
+import * as srcEncoding from './sourceEncoding.js';
+import * as dasm from './disassembly.js';
 
 const FNAME_START = 12;
 const ABORT_MESS = "disk image operation aborted by user";

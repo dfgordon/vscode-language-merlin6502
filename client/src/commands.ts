@@ -1,12 +1,12 @@
 import * as vscode from 'vscode';
-import * as lxbase from './langExtBase';
+import * as lxbase from './langExtBase.js';
 import * as fs from 'fs';
 import * as YAML from 'yaml';
 import { spawn } from 'child_process';
 import * as path from 'path';
 import { platform } from 'os';
-import * as srcEncoding from './sourceEncoding';
-import { DisassemblyTool, DasmParams, DasmRange } from './disassembly';
+import * as srcEncoding from './sourceEncoding.js';
+import { DisassemblyTool, DasmParams, DasmRange } from './disassembly.js';
 
 async function insertWhat() : Promise<string | undefined>
 {
@@ -155,7 +155,7 @@ export class EmulatorTool extends lxbase.LangExtBase
 			return;
 		}
 		const [main,aux] = res;
-		const buffList = new Array<Buffer>();
+		const buffList = new Array<Uint8Array>();
 		let last_addr = -1;
 		for (const [addr, hexRow] of main) {
 			const curr_addr = parseInt(addr, 16);
@@ -163,7 +163,7 @@ export class EmulatorTool extends lxbase.LangExtBase
 				vscode.window.showErrorMessage("sanity check failed while parsing save state's main memory");
 				return;
 			}
-			buffList.push(Buffer.from(hexRow, "hex"));
+			buffList.push(Uint8Array.fromHex(hexRow));
 			last_addr = curr_addr;
 		}
 		const zpRow = aux[0][1];

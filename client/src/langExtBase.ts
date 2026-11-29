@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import * as vsclnt from 'vscode-languageclient';
-import { client } from './extension';
+import { client } from './extension.js';
 import * as path from 'path';
 
 type ArgType = null | undefined | boolean | string | string[] | number | number[] |

@@ -1,11 +1,11 @@
 import * as vscode from 'vscode';
-import * as lxbase from './langExtBase';
+import * as lxbase from './langExtBase.js';
 
-export async function insert_from_ram_image(img: Buffer, auxZP: Buffer | undefined)
+export async function insert_from_ram_image(img: Uint8Array, auxZP: Uint8Array | undefined)
 {
     const begAddr = auxZP ? auxZP[10] + 256*auxZP[11] : img[10] + 256*img[11];
     const endAddr = auxZP ? auxZP[14] + 256*auxZP[15] : img[14] + 256*img[15];
-    const img_messg: number[] = Array.from(Uint8Array.from(img));
+    const img_messg: number[] = Array.from(img);
     try {
         const content = await lxbase.request<string>('merlin6502.detokenize', [img_messg.slice(begAddr, endAddr)]);
         const verified = lxbase.verify_document();

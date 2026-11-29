@@ -8,40 +8,51 @@ on:
 
 defaults:
   run:
-    # necessary for windows?
     shell: bash
-    
+
 jobs:
   test:
-    # Test OS matrix by compiling a2kit from crates.io each time.
-    # Actual deployment will use a bundled a2kit language server.
     strategy:
       matrix:
-        node-version: [20.x]
-        OS: [ubuntu-latest,macos-latest,windows-latest]
+        node-version: [24.x, 26.x]
+        OS: [ubuntu-latest, macos-latest, windows-latest]
 
     runs-on: ${{ matrix.OS }}
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
+
     - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
-    - run: npm install --include=dev
-    - name: Cargo cache
-      uses: actions/cache@v4
+        cache: 'npm'
+        cache-dependency-path: |
+          package-lock.json
+          client/package-lock.json
+
+    - name: Install dependencies
+      run: |
+        npm ci
+        npm --prefix client ci
+
+    - name: Cache a2kit binary
+      id: cache-a2kit
+      uses: actions/cache@v6
       with:
-        path: |
-          ~/.cargo/registry
-          ./target
-        key: test-cargo-registry
+        path: ~/.cargo/bin/a2kit*
+        key: ${{ runner.os }}-a2kit-v1
+
     - name: Install a2kit
-      run: cargo install a2kit
-    - run: cd client && npm install --include=dev && cd ..
-    - run: npm run test-compile
-    - run: xvfb-run -a npm test
-      if: runner.os == 'Linux'
-    - run: npm test
-      if: runner.os != 'Linux'
+      if: steps.cache-a2kit.outputs.cache-hit != 'true'
+      run: cargo install a2kit --locked
+
+    - name: Compile and run tests
+      run: |
+        npm run test-compile
+        if [ "${{ runner.os }}" == "Linux" ]; then
+          xvfb-run -a npm test
+        else
+          npm test
+        fi
